@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pizzeria.Core/Pizzeria.Core.csproj" />
+    <Project Path="src/Pizzeria.Web/Pizzeria.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pizzeria.Tests/Pizzeria.Tests.csproj" />
+  </Folder>
+</Solution>

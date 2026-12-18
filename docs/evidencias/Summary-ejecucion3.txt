@@ -1,0 +1,38 @@
+Summary
+  Generated on: 10/12/2026 - 20:20:38
+  Coverage date: 10/12/2026 - 20:20:37
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 16
+  Files: 7
+  Line coverage: 96%
+  Covered lines: 194
+  Uncovered lines: 8
+  Coverable lines: 202
+  Total lines: 490
+  Branch coverage: 96.3% (79 of 82)
+  Covered branches: 79
+  Total branches: 82
+  Method coverage: 91.8% (56 of 61)
+  Full method coverage: 90.1% (55 of 61)
+  Covered methods: 56
+  Fully covered methods: 55
+  Total methods: 61
+
+Pizzeria.Core                                                    96%
+  Pizzeria.Core.Autenticacion.HasherSha256                     88.8%
+  Pizzeria.Core.Autenticacion.ResultadoLogin                    100%
+  Pizzeria.Core.Autenticacion.ResultadoValidacion               100%
+  Pizzeria.Core.Autenticacion.ServicioAutenticacion             100%
+  Pizzeria.Core.Autenticacion.Usuario                           100%
+  Pizzeria.Core.Infraestructura.NotificadorConsola                0%
+  Pizzeria.Core.Infraestructura.RelojSistema                      0%
+  Pizzeria.Core.Infraestructura.RepositorioPedidosEnMemoria     100%
+  Pizzeria.Core.Infraestructura.RepositorioUsuariosEnMemoria    100%
+  Pizzeria.Core.Pedidos.LineaPedido                             100%
+  Pizzeria.Core.Pedidos.Menu                                    100%
+  Pizzeria.Core.Pedidos.Pedido                                 90.9%
+  Pizzeria.Core.Pedidos.Pizza                                   100%
+  Pizzeria.Core.Pedidos.ResultadoPedido                         100%
+  Pizzeria.Core.Pedidos.ResumenDelDia                          87.5%
+  Pizzeria.Core.Pedidos.ServicioPedidos                        97.1%
