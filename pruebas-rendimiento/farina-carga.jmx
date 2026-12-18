@@ -28,6 +28,11 @@
         </collectionProp>
       </HeaderManager>
       <hashTree/>
+      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="Cookies de sesión">
+        <collectionProp name="CookieManager.cookies"/>
+        <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+      </CookieManager>
+      <hashTree/>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Clientes">
         <stringProp name="ThreadGroup.num_threads">${__P(hilos,50)}</stringProp>
         <stringProp name="ThreadGroup.ramp_time">${__P(rampa,10)}</stringProp>
@@ -66,14 +71,14 @@
             <collectionProp name="Arguments.arguments">
               <elementProp name="" elementType="HTTPArgument">
                 <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"clienteId":2,"lineas":[{"codigoPizza":"PEP","tamano":"Mediana","cantidad":2}],"tipoEntrega":"Delivery","direccion":"Av. Ejército 101"}</stringProp>
+                <stringProp name="Argument.value">{"lineas":[{"codigoPizza":"PEP","tamano":"Mediana","cantidad":2}],"tipoEntrega":"Delivery","direccion":"Av. Ejército 101"}</stringProp>
               </elementProp>
             </collectionProp>
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="4 Ver historial">
-          <stringProp name="HTTPSampler.path">/api/pedidos/cliente/2</stringProp>
+          <stringProp name="HTTPSampler.path">/api/pedidos/mios</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp>
         </HTTPSamplerProxy>
