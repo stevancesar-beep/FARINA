@@ -6,7 +6,7 @@ namespace Pizzeria.Core.Pedidos;
 ///  - Solo se aceptan pedidos en horario de atención: de 12:00 a 22:59.
 ///  - El pedido debe tener al menos una línea, y cada pizza debe existir en el menú.
 ///  - Cada línea debe tener cantidad 1 o más; el pedido completo, entre 1 y 20 pizzas.
-///  - Delivery exige dirección.
+///  - Delivery exige dirección y un pedido mínimo de S/ 20.00.
 ///  - Delivery cuesta S/ 5.00, gratis si el subtotal es de S/ 60.00 o más. Recojo en local: sin costo.
 ///  - Al confirmar se notifica al cliente; si la notificación falla, el pedido igual queda registrado.
 ///  - Solo se puede cancelar un pedido en estado Registrado.
@@ -17,6 +17,7 @@ public class ServicioPedidos
     public const int MaxPizzas = 20;
     public const decimal CostoDelivery = 5m;
     public const decimal MinimoDeliveryGratis = 60m;
+    public const decimal MinimoDelivery = 20m;
     public const int HoraApertura = 12;
     public const int HoraCierre = 23;
 
@@ -67,14 +68,10 @@ public class ServicioPedidos
             return new ResultadoPedido(false, $"Máximo {MaxPizzas} pizzas por pedido");
         }
 
-        if (tipoEntrega == TipoEntrega.Delivery && string.IsNullOrWhiteSpace(direccion))
+        var errorEntrega = ValidarEntrega(tipoEntrega, direccion, subtotal);
+        if (errorEntrega is not null)
         {
-            return new ResultadoPedido(false, "La dirección es obligatoria para delivery");
-        }
-
-        if (tipoEntrega == TipoEntrega.Delivery && subtotal < 20m)
-        {
-            return new ResultadoPedido(false, "El pedido mínimo para delivery es S/ 20.00");
+            return new ResultadoPedido(false, errorEntrega);
         }
 
         var pedido = new Pedido
@@ -96,6 +93,27 @@ public class ServicioPedidos
             : $"Pedido #{pedido.Id} registrado, pero no se pudo enviar la notificación";
 
         return new ResultadoPedido(true, mensaje, pedido);
+    }
+
+    /// <summary>Reglas propias del delivery. Devuelve el mensaje de error, o null si todo está bien.</summary>
+    private static string? ValidarEntrega(TipoEntrega tipoEntrega, string? direccion, decimal subtotal)
+    {
+        if (tipoEntrega != TipoEntrega.Delivery)
+        {
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(direccion))
+        {
+            return "La dirección es obligatoria para delivery";
+        }
+
+        if (subtotal < MinimoDelivery)
+        {
+            return $"El pedido mínimo para delivery es S/ {MinimoDelivery.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
+        }
+
+        return null;
     }
 
     public static decimal CalcularCostoDelivery(TipoEntrega tipoEntrega, decimal subtotal)
