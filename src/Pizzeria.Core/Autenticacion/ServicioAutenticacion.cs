@@ -52,8 +52,7 @@ public class ServicioAutenticacion
 
             return usuario.Bloqueado
                 ? new ResultadoLogin(false, "Cuenta bloqueada por demasiados intentos fallidos")
-                : new ResultadoLogin(false,
-                    $"Usuario o contraseña incorrectos. Intentos restantes: {MaxIntentos - usuario.IntentosFallidos}");
+                : new ResultadoLogin(false, "Usuario o contraseña incorrectos");
         }
 
         usuario.IntentosFallidos = 0;

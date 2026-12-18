@@ -82,7 +82,7 @@ public class ServicioAutenticacionTests
         var resultado = _servicio.IniciarSesion("cliente", "Equivocada1");
 
         Assert.False(resultado.Exito);
-        Assert.Equal("Usuario o contraseña incorrectos. Intentos restantes: 2", resultado.Mensaje);
+        Assert.Equal("Usuario o contraseña incorrectos", resultado.Mensaje);   // mismo mensaje que si el usuario no existiera (CWE-204)
         Assert.Equal(1, usuario.IntentosFallidos);
         _repositorio.Verify(r => r.Actualizar(usuario), Times.Once);
     }
