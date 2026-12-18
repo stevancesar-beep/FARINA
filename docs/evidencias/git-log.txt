@@ -16,3 +16,13 @@ b2e4574|Usabilidad: mostrar las reglas de la contraseña antes de crear la cuent
 aa341ed|Evidencias: ZAP (3 escaneos), pipeline final, capturas, resúmenes de JMeter y plantilla SUS
 b73b33d|UI: tarjetas del reporte del administrador en cuadrícula de 3 columnas
 84dcc51|Docs: informe convalidador, diapositivas de la exposición y gráficos de JMeter y cobertura
+cdc95f5|Docs: historial de commits actualizado
+7397c8c|TDD ciclo 3 (rojo): pruebas de integración de la API; el login revela qué usuarios existen
+61f8af6|TDD ciclo 3 (verde): el login falla con el mismo mensaje exista o no el usuario (CWE-204)
+7c7dc62|TDD ciclo 3 (refactor): constante MensajeCredencialesIncorrectas compartida
+d90c51f|Usabilidad: vaciar carrito con deshacer (H3), repetir pedido (H7), horario en el carrito (H10) y 'Recojo en local' en todas las vistas (H4)
+862e460|Calidad: pruebas reforzadas por análisis de mutación (Stryker 85.45 % -> 96.71 %); mensaje de horario coherente con la regla (22:59)
+594c3b1|Usabilidad: plantilla de encuesta con SUS, CSAT y NPS (fórmulas listas, sin respuestas)
+fdefa06|CI: job de seguridad con OWASP ZAP (baseline) sobre la app en ejecución; reporte como artefacto
+677f7fb|Evidencias: TDD ciclo 3, integración, mutación, pipeline final y capturas de las mejoras de usabilidad
+0c6e24d|Docs: informe y diapositivas actualizados (integración, mutación, TDD ciclo 3, UX), guía de exposición y README
