@@ -1,0 +1,11 @@
+$ git log -1 --format="%h %s" 7397c8c
+7397c8c TDD ciclo 3 (rojo): pruebas de integración de la API; el login revela qué usuarios existen
+
+$ dotnet test tests/Pizzeria.Tests.Integracion
+Pizzeria.Tests.Integracion.SeguridadApiTests.Login_UsuarioInexistenteYContrasenaIncorrecta_DanElMismoMensaje [FAIL]
+  Con error Pizzeria.Tests.Integracion.SeguridadApiTests.Login_UsuarioInexistenteYContrasenaIncorrecta_DanElMismoMensaje [68 ms]
+  Mensaje de error:
+   Assert.Equal() Failure: Strings differ
+Expected: ···"saje":"Usuario o contraseña incorrectos"}"
+Actual:   ···"ntraseña incorrectos. Intentos restantes:"···
+Con error! - Con error:     1, Superado:    17, Omitido:     0, Total:    18, Duración: 1 s - Pizzeria.Tests.Integracion.dll (net10.0)

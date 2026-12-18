@@ -1,38 +1,44 @@
 Summary
-  Generated on: 17/12/2026 - 21:07:56
-  Coverage date: 17/12/2026 - 21:07:53
-  Parser: Cobertura
-  Assemblies: 1
-  Classes: 16
-  Files: 7
-  Line coverage: 96.1%
-  Covered lines: 223
+  Generated on: 17/12/2026 - 22:26:49
+  Coverage date: 17/12/2026 - 22:26:47 - 17/12/2026 - 22:26:48
+  Parser: MultiReport (2x Cobertura)
+  Assemblies: 2
+  Classes: 20
+  Files: 8
+  Line coverage: 97.3%
+  Covered lines: 332
   Uncovered lines: 9
-  Coverable lines: 232
-  Total lines: 563
-  Branch coverage: 96.6% (87 of 90)
-  Covered branches: 87
-  Total branches: 90
-  Method coverage: 91.9% (57 of 62)
-  Full method coverage: 90.3% (56 of 62)
-  Covered methods: 57
-  Fully covered methods: 56
-  Total methods: 62
+  Coverable lines: 341
+  Total lines: 729
+  Branch coverage: 96.9% (95 of 98)
+  Covered branches: 95
+  Total branches: 98
+  Method coverage: 95.5% (64 of 67)
+  Full method coverage: 94% (63 of 67)
+  Covered methods: 64
+  Fully covered methods: 63
+  Total methods: 67
 
-Pizzeria.Core                                                  96.1%
-  Pizzeria.Core.Autenticacion.HasherSha256                     88.8%
+Pizzeria.Core                                                  98.2%
+  Pizzeria.Core.Autenticacion.HasherSha256                      100%
   Pizzeria.Core.Autenticacion.ResultadoLogin                    100%
   Pizzeria.Core.Autenticacion.ResultadoValidacion               100%
   Pizzeria.Core.Autenticacion.ServicioAutenticacion             100%
   Pizzeria.Core.Autenticacion.Usuario                           100%
-  Pizzeria.Core.Infraestructura.NotificadorConsola                0%
+  Pizzeria.Core.Infraestructura.NotificadorConsola              100%
   Pizzeria.Core.Infraestructura.RelojSistema                      0%
   Pizzeria.Core.Infraestructura.RepositorioPedidosEnMemoria     100%
   Pizzeria.Core.Infraestructura.RepositorioUsuariosEnMemoria    100%
   Pizzeria.Core.Pedidos.LineaPedido                             100%
   Pizzeria.Core.Pedidos.Menu                                    100%
-  Pizzeria.Core.Pedidos.Pedido                                 90.9%
+  Pizzeria.Core.Pedidos.Pedido                                  100%
   Pizzeria.Core.Pedidos.Pizza                                   100%
   Pizzeria.Core.Pedidos.ResultadoPedido                         100%
-  Pizzeria.Core.Pedidos.ResumenDelDia                          87.5%
+  Pizzeria.Core.Pedidos.ResumenDelDia                           100%
   Pizzeria.Core.Pedidos.ServicioPedidos                        96.4%
+
+Pizzeria.Web                                                   95.4%
+  CredencialesDto                                               100%
+  NuevoPedidoDto                                                100%
+  Program                                                      96.2%
+  RelojDemo                                                       0%

@@ -1,65 +1,23 @@
-$ dotnet test --logger "console;verbosity=normal"
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CamposVacios_EsRechazadoSinConsultarRepositorio(usuario: "   ", contrasena: "Cliente123")
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CamposVacios_EsRechazadoSinConsultarRepositorio(usuario: "cliente", contrasena: "")
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CamposVacios_EsRechazadoSinConsultarRepositorio(usuario: "cliente", contrasena: null)
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CamposVacios_EsRechazadoSinConsultarRepositorio(usuario: null, contrasena: "Cliente123")
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_ContrasenaIncorrecta_SumaUnIntentoFallido
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CredencialesCorrectas_IngresaYReiniciaIntentos
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_CuentaBloqueada_RechazaInclusoConContrasenaCorrecta
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_TercerIntentoFallido_BloqueaLaCuenta
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_UsuarioConMayusculasYEspacios_SeNormaliza
-✓ Autenticacion.ServicioAutenticacionTests.IniciarSesion_UsuarioNoExiste_MensajeGenerico
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "maria", contrasena: "Maria2026")
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "pedro", contrasena: "Xpedro123A")
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaInvalida_EsRechazadoSinGuardar
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_DatosValidos_CreaClienteConContrasenaProtegida
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_NombreUsuarioInvalido_EsRechazadoSinGuardar
-✓ Autenticacion.ServicioAutenticacionTests.Registrar_UsuarioYaExiste_EsRechazado
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_SinMayuscula_EsInvalida
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_SinNumero_EsInvalida
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_Vacia_EsInvalida
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_ValoresLimiteDeLargo(contrasena: "Abcdef1", esperado: False)
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_ValoresLimiteDeLargo(contrasena: "Abcdef12", esperado: True)
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_ValoresLimiteDeLargo(contrasena: "Abcdefghijklmnopqr12", esperado: True)
-✓ Autenticacion.ValidacionContrasenaTests.ValidarContrasena_ValoresLimiteDeLargo(contrasena: "Abcdefghijklmnopqrs12", esperado: False)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.Flujo_RegistroYLoginConRepositorioEnMemoria
-✓ Autenticacion.ValidacionUsuarioYHasherTests.Hasher_MismaContrasena_GeneraHashesDistintosPorLaSal
-✓ Autenticacion.ValidacionUsuarioYHasherTests.Hasher_NoGuardaLaContrasenaEnTextoPlanoYLaVerifica
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "", esperado: False)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "abc", esperado: False)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "abcd", esperado: True)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "abcdefghijklmno", esperado: True)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "abcdefghijklmnop", esperado: False)
-✓ Autenticacion.ValidacionUsuarioYHasherTests.ValidarNombreUsuario_Limites(nombre: "juan perez", esperado: False)
-✓ Pedidos.HistorialYReporteTests.CancelarPedido_DeOtroCliente_NoSeEncuentra
-✓ Pedidos.HistorialYReporteTests.CancelarPedido_Registrado_PasaACancelado
-✓ Pedidos.HistorialYReporteTests.CancelarPedido_YaCancelado_EsRechazado
-✓ Pedidos.HistorialYReporteTests.HistorialCliente_ConMasDe20Pedidos_DevuelveSoloLosUltimos20
-✓ Pedidos.HistorialYReporteTests.HistorialCliente_DevuelveSoloSusPedidos_DelMasRecienteAlMasAntiguo
-✓ Pedidos.HistorialYReporteTests.ReporteDelDia_SinPedidos_DevuelveCeros
-✓ Pedidos.HistorialYReporteTests.ReporteDelDia_SumaVentasYExcluyeCancelados
-✓ Pedidos.HistorialYReporteTests.RepositorioEnMemoria_GuardadoConcurrente_NoPierdeNiRepiteIds
-✓ Pedidos.ReglasPedidoTests.CalcularCostoDelivery_TablaDeDecision(tipo: Delivery, subtotal: 59.990000000000002, costoEsperado: 5)
-✓ Pedidos.ReglasPedidoTests.CalcularCostoDelivery_TablaDeDecision(tipo: Delivery, subtotal: 60, costoEsperado: 0)
-✓ Pedidos.ReglasPedidoTests.CalcularCostoDelivery_TablaDeDecision(tipo: RecojoEnLocal, subtotal: 30, costoEsperado: 0)
-✓ Pedidos.ReglasPedidoTests.CalcularCostoDelivery_TablaDeDecision(tipo: RecojoEnLocal, subtotal: 90, costoEsperado: 0)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_DeliveryBajoElMinimo_SumaCostoDeEnvio
-✓ Pedidos.ReglasPedidoTests.CrearPedido_DeliveryPedidoMinimo(codigo: "AME", subtotal: 15, esperado: False)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_DeliveryPedidoMinimo(codigo: "CHI", subtotal: 20, esperado: True)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeCantidad(cantidad: 0, esperado: False)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeCantidad(cantidad: 1, esperado: True)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeCantidad(cantidad: 20, esperado: True)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeCantidad(cantidad: 21, esperado: False)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeHorario(hora: 11, minuto: 59, esperado: False)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeHorario(hora: 12, minuto: 0, esperado: True)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeHorario(hora: 22, minuto: 59, esperado: True)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_LimitesDeHorario(hora: 23, minuto: 0, esperado: False)
-✓ Pedidos.ReglasPedidoTests.CrearPedido_PizzaQueNoExiste_EsRechazado
-✓ Pedidos.ReglasPedidoTests.CrearPedido_RecojoEnLocalNoTienePedidoMinimo
-✓ Pedidos.ReglasPedidoTests.CrearPedido_SiFallaLaNotificacion_ElPedidoIgualSeRegistra
-✓ Pedidos.ReglasPedidoTests.CrearPedido_VariasLineasQueSumanMasDe20_EsRechazado
-✓ Pedidos.ServicioPedidosTests.CrearPedido_DeliverySinDireccion_EsRechazado
-✓ Pedidos.ServicioPedidosTests.CrearPedido_RecojoEnLocalValido_SeRegistraYNotifica
-✓ Pedidos.ServicioPedidosTests.CrearPedido_SinLineas_EsRechazado
+$ dotnet test tests/Pizzeria.Tests.Integracion --logger "console;verbosity=normal"
+✓ FlujoPedidoApiTests.Delivery_BajoElMinimo_RespondeBadRequestConElMensaje
+✓ FlujoPedidoApiTests.FlujoCompleto_RegistroLoginPedidoHistorialCancelarYReporte
+✓ FlujoPedidoApiTests.Menu_EsPublicoYTieneLasCincoPizzas
+✓ FlujoPedidoApiTests.Registro_ContrasenaQueContieneElUsuario_EsRechazado
+✓ SeguridadApiTests.Login_CookieDeSesion_EsHttpOnlyYSameSiteStrict
+✓ SeguridadApiTests.Login_TresIntentosFallidos_BloqueaLaCuentaAunConLaContrasenaCorrecta
+✓ SeguridadApiTests.Login_UsuarioInexistenteYContrasenaIncorrecta_DanElMismoMensaje
+✓ SeguridadApiTests.PaginaPrincipal_NoTieneScriptsNiEstilosEnLinea
+✓ SeguridadApiTests.Pedido_ClienteIdEnviadoPorElNavegador_SeIgnora
+✓ SeguridadApiTests.Pedido_DeOtroCliente_NoSePuedeVerNiCancelar
+✓ SeguridadApiTests.ReporteDelDia_ComoAdministrador_Responde200
+✓ SeguridadApiTests.ReporteDelDia_ComoCliente_Responde403
+✓ SeguridadApiTests.Respuestas_IncluyenLasCabecerasDeSeguridad(ruta: "/")
+✓ SeguridadApiTests.Respuestas_IncluyenLasCabecerasDeSeguridad(ruta: "/api/menu")
+✓ SeguridadApiTests.RutaProtegida_SinSesion_Responde401(metodo: "GET", ruta: "/api/pedidos/mios")
+✓ SeguridadApiTests.RutaProtegida_SinSesion_Responde401(metodo: "GET", ruta: "/api/reportes/dia")
+✓ SeguridadApiTests.RutaProtegida_SinSesion_Responde401(metodo: "GET", ruta: "/api/sesion")
+✓ SeguridadApiTests.RutaProtegida_SinSesion_Responde401(metodo: "POST", ruta: "/api/pedidos")
 
-Correctas! - Con error:     0, Superado:    62, Omitido:     0, Total:    62, Duración: 167 ms - Pizzeria.Tests.dll (net10.0)
+$ dotnet test PizzeriaSistema.slnx
+Correctas! - Con error:     0, Superado:    84, Omitido:     0, Total:    84, Duración: 148 ms - Pizzeria.Tests.dll (net10.0)
+Correctas! - Con error:     0, Superado:    18, Omitido:     0, Total:    18, Duración: 1 s - Pizzeria.Tests.Integracion.dll (net10.0)
