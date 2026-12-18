@@ -43,6 +43,38 @@ public class HistorialYReporteTests
     }
 
     [Fact]
+    public void HistorialCliente_ConMasDe20Pedidos_DevuelveSoloLosUltimos20()
+    {
+        // Arrange: 25 pedidos del mismo cliente, uno por minuto
+        var inicio = new DateTime(2026, 12, 10, 13, 0, 0);
+        var ids = Enumerable.Range(0, 25)
+            .Select(i => Pedir(1, inicio.AddMinutes(i), TipoEntrega.RecojoEnLocal, new LineaPedido("AME", Tamano.Personal, 1)).Id)
+            .ToList();
+
+        // Act
+        var historial = _servicio.HistorialCliente(1);
+
+        // Assert: 20 pedidos, empezando por el más reciente
+        Assert.Equal(ServicioPedidos.MaxHistorial, historial.Count);
+        Assert.Equal(ids.Last(), historial.First().Id);
+        Assert.DoesNotContain(ids.First(), historial.Select(p => p.Id));
+    }
+
+    [Fact]
+    public void RepositorioEnMemoria_GuardadoConcurrente_NoPierdeNiRepiteIds()
+    {
+        // Simula a muchos clientes pidiendo a la vez (lo que hizo JMeter en la prueba de estrés).
+        var repositorio = new RepositorioPedidosEnMemoria();
+
+        Parallel.For(0, 2000, i =>
+            repositorio.Guardar(new Pedido { ClienteId = i % 10, Fecha = new DateTime(2026, 12, 10, 19, 0, 0) }));
+
+        var todos = repositorio.ListarPorFecha(new DateOnly(2026, 12, 10));
+        Assert.Equal(2000, todos.Count);
+        Assert.Equal(2000, todos.Select(p => p.Id).Distinct().Count());
+    }
+
+    [Fact]
     public void ReporteDelDia_SumaVentasYExcluyeCancelados()
     {
         var hoy = new DateTime(2026, 12, 10, 19, 0, 0);

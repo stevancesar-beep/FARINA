@@ -144,9 +144,19 @@ public class ServicioPedidos
         return new ResultadoPedido(true, $"Pedido #{pedido.Id} cancelado", pedido);
     }
 
-    /// <summary>Listado: historial de pedidos de un cliente, del más reciente al más antiguo.</summary>
+    public const int MaxHistorial = 20;
+
+    /// <summary>
+    /// Listado: los últimos pedidos de un cliente, del más reciente al más antiguo.
+    /// Se limita a <see cref="MaxHistorial"/> para que la respuesta no crezca sin control
+    /// (hallazgo de la prueba de estrés con JMeter).
+    /// </summary>
     public IReadOnlyList<Pedido> HistorialCliente(int clienteId) =>
-        _repositorio.ListarPorCliente(clienteId).OrderByDescending(p => p.Fecha).ToList();
+        _repositorio.ListarPorCliente(clienteId)
+            .OrderByDescending(p => p.Fecha)
+            .ThenByDescending(p => p.Id)
+            .Take(MaxHistorial)
+            .ToList();
 
     /// <summary>Reporte: resumen de ventas de un día (para el administrador del local).</summary>
     public ResumenDelDia ReporteDelDia(DateOnly fecha)
