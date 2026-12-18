@@ -8,6 +8,7 @@ Remove-Item -Recurse -Force TestResults, coveragereport -ErrorAction SilentlyCon
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 dotnet restore PizzeriaSistema.slnx
 dotnet build PizzeriaSistema.slnx --no-restore --configuration Release
+$resultadoBuild = $LASTEXITCODE
 dotnet test PizzeriaSistema.slnx --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
 $resultadoPruebas = $LASTEXITCODE
 
@@ -29,5 +30,5 @@ $rama = [double](([regex]::Match($resumen, 'Branch coverage:\s*([\d.,]+)')).Grou
 $cumpleUmbral = ($linea -ge $umbral) -and ($rama -ge $umbral)
 Write-Host ("Umbral {0}%: líneas {1}% · ramas {2}% -> {3}" -f $umbral, $linea, $rama, $(if ($cumpleUmbral) { "CUMPLE" } else { "NO CUMPLE" })) -ForegroundColor Cyan
 Write-Host ("Duración total: {0:N1} s" -f $reloj.Elapsed.TotalSeconds) -ForegroundColor Cyan
-Write-Host ("Resultado: {0}" -f $(if ($resultadoPruebas -eq 0 -and $cumpleUmbral) { "VERDE" } else { "ROJO" })) -ForegroundColor Cyan
+Write-Host ("Resultado: {0}" -f $(if ($resultadoBuild -eq 0 -and $resultadoPruebas -eq 0 -and $cumpleUmbral) { "VERDE" } else { "ROJO" })) -ForegroundColor Cyan
 Write-Host "Reporte HTML: coveragereport\index.html"
