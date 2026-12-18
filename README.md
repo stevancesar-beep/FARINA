@@ -31,10 +31,12 @@ Hecho en .NET 10 (C#), con pruebas en xUnit + Moq, cobertura con Coverlet/Report
 PizzeriaSistema.slnx
 src/Pizzeria.Core     → lógica de negocio (los 2 módulos), sin dependencias externas
 src/Pizzeria.Web      → página web + API (ASP.NET Core minimal API)
-tests/Pizzeria.Tests  → pruebas xUnit + Moq
-.github/workflows/ci.yml → pipeline: compila, prueba y mide cobertura
+tests/Pizzeria.Tests             → 84 pruebas unitarias (xUnit + Moq)
+tests/Pizzeria.Tests.Integracion → 18 pruebas de la API completa (WebApplicationFactory)
+pruebas-rendimiento/             → plan de JMeter (carga y estrés) y resultados
+.github/workflows/ci.yml → pipeline: compila, prueba, mide cobertura (umbral 80 %) y escanea con OWASP ZAP
 scripts/ci-local.ps1  → corre el mismo pipeline en tu PC
-docs/                 → ficha de métricas y evidencias
+docs/                 → informe, diapositivas, guía de exposición, ficha de métricas y evidencias
 ```
 
 ## Cómo ejecutarlo
@@ -61,6 +63,16 @@ powershell -ExecutionPolicy Bypass -File scripts\ci-local.ps1
 
 El reporte HTML queda en `coveragereport/index.html`.
 
+Pruebas de mutación (miden si las pruebas detectan errores, no solo qué líneas ejecutan):
+
+```powershell
+dotnet tool install -g dotnet-stryker
+cd tests/Pizzeria.Tests
+dotnet stryker --project Pizzeria.Core.csproj
+```
+
+Resultados actuales: **102 pruebas en verde · 97,3 % líneas · 96,9 % ramas · 96,71 % de mutantes detectados**.
+
 ## Técnicas de prueba aplicadas
 
 - **Partición de equivalencia y valores límite:** contraseña (7/8/20/21 caracteres), usuario (3/4/15/16), cantidad de pizzas (0/1/20/21), horario (11:59/12:00/22:59/23:00).
@@ -70,7 +82,13 @@ El reporte HTML queda en `coveragereport/index.html`.
 - **Stub, mock y fake:**
   - *Stub:* un notificador que siempre devuelve `false`, para simular que falla.
   - *Mock:* `Verify(r => r.Guardar(...), Times.Once)`.
-  - *Fake:* `RepositorioPedidosEnMemoria`.
+  - *Fake:* `RepositorioPedidosEnMemoria`, y un reloj fijo inyectado en las pruebas de integración.
+- **Pruebas de integración de la API:** 401/403, IDOR, cookie HttpOnly/SameSite, cabeceras de seguridad, enumeración de usuarios.
+- **TDD:** 3 ciclos con un commit por paso (rojo, verde, refactor).
+- **Rendimiento:** JMeter, carga (50 usuarios) y estrés (hasta 1.600).
+- **Seguridad:** OWASP ZAP (3 escaneos locales + baseline en el pipeline).
+- **Mutación:** Stryker.NET, 85,45 % → 96,71 %.
+- **Usabilidad:** 10 heurísticas de Nielsen, recorrido cognitivo, A/B testing, SUS/CSAT/NPS.
 
 ## Subir a GitHub (para que corra el pipeline)
 
