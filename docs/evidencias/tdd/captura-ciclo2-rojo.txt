@@ -1,0 +1,8 @@
+$ git log -1 --format="%h %s" 9573c0c
+9573c0c TDD ciclo 2 (rojo): prueba de pedido mínimo de S/ 20 para delivery
+
+$ dotnet test
+[xUnit.net 00:00:00.45]     Pizzeria.Tests.Pedidos.ReglasPedidoTests.CrearPedido_DeliveryPedidoMinimo(codigo: "AME", subtotal: 15, esperado: False) [FAIL]
+Expected: False
+Actual:   True
+Con error! - Con error:     1, Superado:    59, Omitido:     0, Total:    60, Duración: 138 ms - Pizzeria.Tests.dll (net10.0)

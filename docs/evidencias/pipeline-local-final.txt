@@ -1,0 +1,31 @@
+PS> powershell -ExecutionPolicy Bypass -File scripts\ci-local.ps1
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+Correctas! - Con error:     0, Superado:    62, Omitido:     0, Total:    62, Duración: 167 ms - Pizzeria.Tests.dll (net10.0)
+  Line coverage: 96.1%
+  Covered lines: 223
+  Uncovered lines: 9
+  Coverable lines: 232
+  Branch coverage: 96.6% (87 of 90)
+Pizzeria.Core                                                  96.1%
+  Pizzeria.Core.Autenticacion.HasherSha256                     88.8%
+  Pizzeria.Core.Autenticacion.ResultadoLogin                    100%
+  Pizzeria.Core.Autenticacion.ResultadoValidacion               100%
+  Pizzeria.Core.Autenticacion.ServicioAutenticacion             100%
+  Pizzeria.Core.Autenticacion.Usuario                           100%
+  Pizzeria.Core.Infraestructura.NotificadorConsola                0%
+  Pizzeria.Core.Infraestructura.RelojSistema                      0%
+  Pizzeria.Core.Infraestructura.RepositorioPedidosEnMemoria     100%
+  Pizzeria.Core.Infraestructura.RepositorioUsuariosEnMemoria    100%
+  Pizzeria.Core.Pedidos.LineaPedido                             100%
+  Pizzeria.Core.Pedidos.Menu                                    100%
+  Pizzeria.Core.Pedidos.Pedido                                 90.9%
+  Pizzeria.Core.Pedidos.Pizza                                   100%
+  Pizzeria.Core.Pedidos.ResultadoPedido                         100%
+  Pizzeria.Core.Pedidos.ResumenDelDia                          87.5%
+  Pizzeria.Core.Pedidos.ServicioPedidos                        96.4%
+Umbral 80%: líneas 96.1% · ramas 96.6% -> CUMPLE
+Duración total: 18.3 s
+Resultado: VERDE

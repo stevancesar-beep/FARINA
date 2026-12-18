@@ -1,0 +1,16 @@
+$ git log --oneline --reverse
+a5d107b Proyecto FARINA: módulos de autenticación y pedidos con pruebas xUnit/Moq y pipeline CI
+519293e TDD ciclo 1 (rojo): prueba para rechazar contraseñas que contienen el usuario
+a52cfa2 TDD ciclo 1 (verde): Registrar() rechaza contraseñas que contienen el usuario
+afda532 TDD ciclo 1 (refactor): la regla pasa a ValidarContrasena()
+9573c0c TDD ciclo 2 (rojo): prueba de pedido mínimo de S/ 20 para delivery
+c562a5e TDD ciclo 2 (verde): CrearPedido() exige S/ 20 mínimo en delivery
+b6d5fba TDD ciclo 2 (refactor): constante MinimoDelivery y método ValidarEntrega()
+abbd430 CI: umbral de cobertura del 80 % en líneas y ramas; plan de JMeter
+46288c5 Seguridad: sesión con cookie, autorización por rol y cabeceras (hallazgos de OWASP ZAP)
+f63a63b Rendimiento: historial limitado a los últimos 20 pedidos; repositorios en memoria con lock
+538646e JMeter: manejo de cookies de sesión y nueva ruta /api/pedidos/mios
+b0db95e Seguridad: quitar comentarios HTML que revelaban la vista de administrador (ZAP 10027, CWE-615)
+b2e4574 Usabilidad: mostrar las reglas de la contraseña antes de crear la cuenta (heurística 5 de Nielsen)
+8f9d4e8 ci-local: el resultado también se pone en rojo si falla la compilación
+453f926 Seguridad: CSP sin unsafe-inline y sin comentario 'admin' en app.js (2.º escaneo de ZAP)

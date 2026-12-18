@@ -1,0 +1,17 @@
+$ git log -1 --format="%h %s" 519293e
+519293e TDD ciclo 1 (rojo): prueba para rechazar contraseñas que contienen el usuario
+
+$ dotnet test
+[xUnit.net 00:00:00.52]     Pizzeria.Tests.Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "pedro", contrasena: "Xpedro123A") [FAIL]
+[xUnit.net 00:00:00.54]     Pizzeria.Tests.Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "maria", contrasena: "Maria2026") [FAIL]
+  Con error Pizzeria.Tests.Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "pedro", contrasena: "Xpedro123A") [151 ms]
+  Mensaje de error:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Con error Pizzeria.Tests.Autenticacion.ServicioAutenticacionTests.Registrar_ContrasenaContieneElUsuario_EsRechazado(nombre: "maria", contrasena: "Maria2026") [1 ms]
+  Mensaje de error:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+Con error! - Con error:     2, Superado:    55, Omitido:     0, Total:    57, Duración: 196 ms - Pizzeria.Tests.dll (net10.0)
