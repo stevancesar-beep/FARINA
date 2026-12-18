@@ -72,6 +72,11 @@ public class ServicioPedidos
             return new ResultadoPedido(false, "La dirección es obligatoria para delivery");
         }
 
+        if (tipoEntrega == TipoEntrega.Delivery && subtotal < 20m)
+        {
+            return new ResultadoPedido(false, "El pedido mínimo para delivery es S/ 20.00");
+        }
+
         var pedido = new Pedido
         {
             ClienteId = clienteId,
