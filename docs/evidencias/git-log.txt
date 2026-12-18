@@ -15,3 +15,4 @@ b2e4574|Usabilidad: mostrar las reglas de la contraseña antes de crear la cuent
 453f926|Seguridad: CSP sin unsafe-inline y sin comentario 'admin' en app.js (2.º escaneo de ZAP)
 aa341ed|Evidencias: ZAP (3 escaneos), pipeline final, capturas, resúmenes de JMeter y plantilla SUS
 b73b33d|UI: tarjetas del reporte del administrador en cuadrícula de 3 columnas
+84dcc51|Docs: informe convalidador, diapositivas de la exposición y gráficos de JMeter y cobertura
