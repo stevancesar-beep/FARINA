@@ -34,7 +34,7 @@ var auth = app.Services.GetRequiredService<ServicioAutenticacion>();
 var repoUsuarios = app.Services.GetRequiredService<IRepositorioUsuarios>();
 var hasher = app.Services.GetRequiredService<IHasherContrasenas>();
 repoUsuarios.Agregar(new Usuario { NombreUsuario = "admin", HashContrasena = hasher.Hashear("Admin123"), Rol = Rol.Administrador });
-auth.Registrar("cliente", "Cliente123");
+auth.Registrar("cliente", "Farina2026");
 
 app.UseDefaultFiles();
 app.UseStaticFiles();

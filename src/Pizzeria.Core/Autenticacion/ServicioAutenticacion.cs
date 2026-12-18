@@ -75,6 +75,11 @@ public class ServicioAutenticacion
         }
 
         var nombre = Normalizar(nombreUsuario!);
+        if (contrasena!.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+        {
+            return new ResultadoLogin(false, "La contraseña no puede contener el nombre de usuario");
+        }
+
         if (_repositorio.BuscarPorNombre(nombre) is not null)
         {
             return new ResultadoLogin(false, "El nombre de usuario ya está en uso");

@@ -43,7 +43,7 @@ docs/                 → ficha de métricas y evidencias
 dotnet run --project src/Pizzeria.Web --urls http://localhost:5080
 ```
 
-Abre http://localhost:5080. Usuarios de prueba: `cliente / Cliente123` y `admin / Admin123` (el admin ve el reporte del día).
+Abre http://localhost:5080. Usuarios de prueba: `cliente / Farina2026` y `admin / Admin123` (el admin ve el reporte del día).
 
 > `Pizzeria:ModoDemo` (en `appsettings.json`) hace que la web use siempre las 19:00 como hora, para poder hacer la demo en clase aunque sea fuera del horario de atención. Las pruebas usan un `IReloj` simulado con Moq.
 
