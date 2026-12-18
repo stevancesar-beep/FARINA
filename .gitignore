@@ -44,3 +44,8 @@ Thumbs.db
 *.pfx
 secrets.json
 .env
+
+# Resultados crudos de JMeter (pesados); se versionan solo los resúmenes
+pruebas-rendimiento/resultados/**/*.jtl
+pruebas-rendimiento/resultados/**/*.log
+pruebas-rendimiento/resultados/**/reporte-*/
