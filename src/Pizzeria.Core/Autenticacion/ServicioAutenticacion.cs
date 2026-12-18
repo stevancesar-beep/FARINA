@@ -7,7 +7,8 @@ namespace Pizzeria.Core.Autenticacion;
 ///  - Tras 3 intentos fallidos seguidos la cuenta se bloquea.
 ///  - Un login correcto reinicia el contador de intentos.
 ///  - Nombre de usuario nuevo: de 4 a 15 caracteres, solo letras y números, que no exista.
-///  - Contraseña nueva: de 8 a 20 caracteres, al menos 1 mayúscula y 1 número.
+///  - Contraseña nueva: de 8 a 20 caracteres, al menos 1 mayúscula y 1 número,
+///    y no puede contener el nombre de usuario.
 /// </summary>
 public class ServicioAutenticacion
 {
@@ -68,16 +69,11 @@ public class ServicioAutenticacion
             return new ResultadoLogin(false, validacionUsuario.Mensaje);
         }
 
-        var validacionContrasena = ValidarContrasena(contrasena);
+        var nombre = Normalizar(nombreUsuario!);
+        var validacionContrasena = ValidarContrasena(contrasena, nombre);
         if (!validacionContrasena.EsValida)
         {
             return new ResultadoLogin(false, validacionContrasena.Mensaje);
-        }
-
-        var nombre = Normalizar(nombreUsuario!);
-        if (contrasena!.Contains(nombre, StringComparison.OrdinalIgnoreCase))
-        {
-            return new ResultadoLogin(false, "La contraseña no puede contener el nombre de usuario");
         }
 
         if (_repositorio.BuscarPorNombre(nombre) is not null)
@@ -117,7 +113,8 @@ public class ServicioAutenticacion
         return new ResultadoValidacion(true, "OK");
     }
 
-    public static ResultadoValidacion ValidarContrasena(string? contrasena)
+    /// <param name="nombreUsuario">Opcional: si se indica, la contraseña no puede contenerlo.</param>
+    public static ResultadoValidacion ValidarContrasena(string? contrasena, string? nombreUsuario = null)
     {
         if (string.IsNullOrEmpty(contrasena))
         {
@@ -138,6 +135,12 @@ public class ServicioAutenticacion
         if (!contrasena.Any(char.IsDigit))
         {
             return new ResultadoValidacion(false, "La contraseña debe tener al menos un número");
+        }
+
+        if (!string.IsNullOrWhiteSpace(nombreUsuario) &&
+            contrasena.Contains(nombreUsuario.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            return new ResultadoValidacion(false, "La contraseña no puede contener el nombre de usuario");
         }
 
         return new ResultadoValidacion(true, "OK");

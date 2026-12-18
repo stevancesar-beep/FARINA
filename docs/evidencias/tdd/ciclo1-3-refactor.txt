@@ -1,0 +1,1 @@
+Correctas! - Con error:     0, Superado:    57, Omitido:     0, Total:    57, Duración: 126 ms - Pizzeria.Tests.dll (net10.0)
