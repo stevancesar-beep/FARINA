@@ -63,7 +63,7 @@ app.Use(async (contexto, siguiente) =>
 {
     var h = contexto.Response.Headers;
     h["Content-Security-Policy"] =
-        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
+        "default-src 'self'; script-src 'self'; style-src 'self'; " +
         "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'";
     h["X-Frame-Options"] = "DENY";
     h["X-Content-Type-Options"] = "nosniff";

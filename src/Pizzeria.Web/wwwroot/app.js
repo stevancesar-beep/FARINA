@@ -190,7 +190,7 @@ async function cancelar(id) {
   catch (e) { toast(e.message, true); }
 }
 
-// ---------- Reporte (admin) ----------
+// ---------- Reporte del día ----------
 async function cargarReporte() {
   const r = await api('/api/reportes/dia');
   $('fechaReporte').textContent = 'Ventas del ' + new Date(r.fecha + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
