@@ -159,6 +159,24 @@ public class ServicioAutenticacionTests
         _repositorio.Verify(r => r.Agregar(It.IsAny<Usuario>()), Times.Never);
     }
 
+    // TDD ciclo 1 · Regla nueva: la contraseña no puede contener el nombre de usuario.
+    [Theory]
+    [InlineData("maria", "Maria2026")]      // mismo texto con otra mayúscula
+    [InlineData("pedro", "Xpedro123A")]     // el usuario dentro de la contraseña
+    public void Registrar_ContrasenaContieneElUsuario_EsRechazado(string nombre, string contrasena)
+    {
+        // Arrange
+        _repositorio.Setup(r => r.BuscarPorNombre(nombre)).Returns((Usuario?)null);
+
+        // Act
+        var resultado = _servicio.Registrar(nombre, contrasena);
+
+        // Assert
+        Assert.False(resultado.Exito);
+        Assert.Equal("La contraseña no puede contener el nombre de usuario", resultado.Mensaje);
+        _repositorio.Verify(r => r.Agregar(It.IsAny<Usuario>()), Times.Never);
+    }
+
     [Fact]
     public void Registrar_UsuarioYaExiste_EsRechazado()
     {
