@@ -37,7 +37,7 @@ public class ServicioPedidos
         var ahora = _reloj.Ahora;
         if (ahora.Hour < HoraApertura || ahora.Hour >= HoraCierre)
         {
-            return new ResultadoPedido(false, "Fuera del horario de atención (12:00 a 23:00)");
+            return new ResultadoPedido(false, "Fuera del horario de atención (12:00 a 22:59)");
         }
 
         if (lineas is null || lineas.Count == 0)

@@ -49,3 +49,8 @@ secrets.json
 pruebas-rendimiento/resultados/**/*.jtl
 pruebas-rendimiento/resultados/**/*.log
 pruebas-rendimiento/resultados/**/reporte-*/
+
+# Stryker.NET (pruebas de mutación)
+StrykerOutput/
+StrykerDespues/
+**/StrykerOutput/

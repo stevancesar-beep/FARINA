@@ -1,0 +1,14 @@
+Pruebas de mutación · Stryker.NET 5.2.0 · proyecto Pizzeria.Core (pruebas: tests/Pizzeria.Tests)
+Comando: dotnet stryker --project Pizzeria.Core.csproj --reporter html --reporter json
+
+                      Ejecución 1 (antes)    Ejecución 2 (después)
+Mutantes creados              267                    267
+Detectados (killed)           182                    206
+Sobrevivientes                 26                      4
+Sin cobertura                   5                      3
+Puntaje de mutación        85.45 %                96.71 %
+
+Sobrevivientes finales (justificados):
+- ServicioAutenticacion.cs:118 y :151  "OK" -> ""   Mensaje de validación exitosa que no se muestra a nadie (mutante equivalente).
+- Usuario.cs:12 y :13  valor inicial "" -> "Stryker was here!"   Siempre se reemplaza al crear el usuario (equivalente).
+- Implementaciones.cs:95-96  NotificadorConsola   Infraestructura sin lógica; en las pruebas se reemplaza por un mock.
