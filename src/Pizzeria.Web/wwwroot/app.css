@@ -186,7 +186,7 @@ td { padding: 14px 18px; border-top: 1px solid var(--borde); }
 .btn-mini:hover { background: #fff1ec; }
 
 /* Admin */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
 .kpi { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 20px; }
 .kpi .icono { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; background: var(--masa); margin-bottom: 14px; }
 .kpi .etq { font-size: .82rem; color: var(--suave); }
@@ -203,6 +203,7 @@ td { padding: 14px 18px; border-top: 1px solid var(--borde); }
 @media (max-width: 760px) {
   .login { grid-template-columns: 1fr; }
   .login-hero { min-height: 260px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .usuario-chip .nombre { display: none; }
 }
 
