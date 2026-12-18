@@ -13,6 +13,12 @@ namespace Pizzeria.Core.Autenticacion;
 public class ServicioAutenticacion
 {
     public const int MaxIntentos = 3;
+
+    /// <summary>
+    /// Un solo mensaje para "el usuario no existe" y "la contraseña es incorrecta":
+    /// si fueran distintos, un atacante podría averiguar qué usuarios existen (CWE-204).
+    /// </summary>
+    public const string MensajeCredencialesIncorrectas = "Usuario o contraseña incorrectos";
     public const int MinLargoContrasena = 8;
     public const int MaxLargoContrasena = 20;
     public const int MinLargoUsuario = 4;
@@ -37,7 +43,7 @@ public class ServicioAutenticacion
         var usuario = _repositorio.BuscarPorNombre(Normalizar(nombreUsuario));
         if (usuario is null)
         {
-            return new ResultadoLogin(false, "Usuario o contraseña incorrectos");
+            return new ResultadoLogin(false, MensajeCredencialesIncorrectas);
         }
 
         if (usuario.Bloqueado)
@@ -52,7 +58,7 @@ public class ServicioAutenticacion
 
             return usuario.Bloqueado
                 ? new ResultadoLogin(false, "Cuenta bloqueada por demasiados intentos fallidos")
-                : new ResultadoLogin(false, "Usuario o contraseña incorrectos");
+                : new ResultadoLogin(false, MensajeCredencialesIncorrectas);
         }
 
         usuario.IntentosFallidos = 0;
