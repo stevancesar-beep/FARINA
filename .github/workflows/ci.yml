@@ -37,6 +37,26 @@ jobs:
       - name: Mostrar resumen de cobertura
         run: cat coveragereport/Summary.txt >> "$GITHUB_STEP_SUMMARY"
 
+      # Umbral acordado en la Ficha de indicadores (sesión 28): 80 %.
+      # Si la cobertura de líneas o de ramas baja de ese valor, el pipeline se pone en rojo.
+      - name: Verificar umbral de cobertura
+        env:
+          UMBRAL: 80
+        run: |
+          LINEA=$(grep -m1 "Line coverage" coveragereport/Summary.txt | grep -oE '[0-9]+([.,][0-9]+)?' | head -n1 | tr ',' '.')
+          RAMA=$(grep -m1 "Branch coverage" coveragereport/Summary.txt | grep -oE '[0-9]+([.,][0-9]+)?' | head -n1 | tr ',' '.')
+          [ -z "$LINEA" ] && { echo "::error::No se pudo leer la cobertura de líneas"; exit 1; }
+          [ -z "$RAMA" ] && { echo "::error::No se pudo leer la cobertura de ramas"; exit 1; }
+          echo "Cobertura de líneas: $LINEA% · ramas: $RAMA% (umbral: $UMBRAL%)"
+          if awk "BEGIN {exit !($LINEA < $UMBRAL)}"; then
+            echo "::error::La cobertura de líneas ($LINEA%) está por debajo del $UMBRAL%"
+            exit 1
+          fi
+          if awk "BEGIN {exit !($RAMA < $UMBRAL)}"; then
+            echo "::error::La cobertura de ramas ($RAMA%) está por debajo del $UMBRAL%"
+            exit 1
+          fi
+
       - name: Guardar el reporte de cobertura
         uses: actions/upload-artifact@v4
         with:
