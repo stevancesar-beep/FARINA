@@ -213,3 +213,4 @@ td { padding: 14px 18px; border-top: 1px solid var(--borde); }
 .f-VEG { background: linear-gradient(135deg,#d8f0d2,#a8dc9c); }
 .f-CHI { background: linear-gradient(135deg,#f3d6c4,#e0a988); }
 .aviso-envio.alerta { color: var(--tomate-osc); background: #fff1ec; }
+.campo .ayuda { display: block; margin-top: 6px; font-size: .78rem; color: var(--suave); }
