@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --tomate: #c8371d;
   --tomate-osc: #9e2913;
   --albahaca: #2f6b3a;
@@ -60,7 +60,7 @@ input, select { font: inherit; }
     linear-gradient(135deg, var(--tomate) 0%, var(--tomate-osc) 100%);
 }
 .login-hero::before {
-  content: "🍕"; position: absolute; right: -60px; top: -40px;
+  content: "ðŸ•"; position: absolute; right: -60px; top: -40px;
   font-size: 340px; opacity: .18; transform: rotate(-18deg);
 }
 .login-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.05; margin: 0 0 16px; }
@@ -115,7 +115,7 @@ input, select { font: inherit; }
 
 .tienda { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
 
-/* Tarjetas del menú */
+/* Tarjetas del menÃº */
 .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .pizza {
   background: #fff; border: 1px solid var(--borde); border-radius: var(--radio);
@@ -207,7 +207,7 @@ td { padding: 14px 18px; border-top: 1px solid var(--borde); }
   .usuario-chip .nombre { display: none; }
 }
 
-/* Fondos de cada pizza (antes eran estilos en línea) */
+/* Fondos de cada pizza (antes eran estilos en lÃ­nea) */
 .f-AME { background: linear-gradient(135deg,#ffe3c2,#ffc89a); }
 .f-HAW { background: linear-gradient(135deg,#fff3b8,#ffd56b); }
 .f-PEP { background: linear-gradient(135deg,#ffd0c4,#ff9f86); }
@@ -215,3 +215,13 @@ td { padding: 14px 18px; border-top: 1px solid var(--borde); }
 .f-CHI { background: linear-gradient(135deg,#f3d6c4,#e0a988); }
 .aviso-envio.alerta { color: var(--tomate-osc); background: #fff1ec; }
 .campo .ayuda { display: block; margin-top: 6px; font-size: .78rem; color: var(--suave); }
+
+/* Mejoras de usabilidad (heurÃ­sticas 3, 7 y 10) */
+.cabecera-carrito { display: flex; align-items: center; gap: 10px; }
+.cabecera-carrito .btn-texto { font-size: .85rem; }
+.horario { margin: -8px 0 14px; font-size: .82rem; color: var(--suave); }
+.toast.con-accion { pointer-events: auto; display: flex; align-items: center; gap: 14px; }
+.toast-accion { background: none; border: 0; color: #ffd2c4; font: 700 .9rem "Segoe UI", sans-serif; cursor: pointer; padding: 0; text-decoration: underline; }
+td.acciones { white-space: nowrap; }
+td.acciones .btn-mini + .btn-mini { margin-left: 8px; }
+.btn-mini.repetir { color: var(--carbon); }

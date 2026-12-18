@@ -26,9 +26,18 @@ async function api(url, opciones) {
 }
 function mostrar(el, texto, ok) { el.textContent = texto; el.className = 'msg ' + (ok ? 'ok' : 'error'); }
 let toastTimer;
-function toast(texto, error) {
-  const t = $('toast'); t.textContent = texto; t.className = 'toast visible' + (error ? ' error' : '');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast', 3200);
+let toastAccion = null;
+function toast(texto, error, accion) {
+  const t = $('toast');
+  t.textContent = texto;
+  toastAccion = accion || null;
+  if (accion) {
+    const b = document.createElement('button');
+    b.className = 'toast-accion'; b.dataset.accion = 'toast'; b.textContent = accion.etiqueta;
+    t.appendChild(b);
+  }
+  t.className = 'toast visible' + (error ? ' error' : '') + (accion ? ' con-accion' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = 'toast'; toastAccion = null; }, accion ? 6000 : 3200);
 }
 
 // ---------- Sesión ----------
@@ -119,6 +128,7 @@ function pintarCarrito() {
   $('badge').textContent = piezas;
   $('badge').classList.toggle('oculto', piezas === 0);
   $('carritoVacio').classList.toggle('oculto', carrito.length > 0);
+  $('btnVaciar').classList.toggle('oculto', carrito.length === 0);
   $('carrito').innerHTML = carrito.map((l, i) => {
     const p = menu.find(x => x.codigo === l.codigoPizza);
     return `<li class="linea"><div>${l.cantidad} × ${esc(p.nombre)}<small>${l.tamano}</small></div><span class="precio">${soles(precio(p, l.tamano) * l.cantidad)}</span><button class="quitar" data-accion="quitar" data-indice="${i}" aria-label="Quitar">✕</button></li>`;
@@ -170,20 +180,40 @@ $('btnPedir').addEventListener('click', async () => {
 });
 
 // ---------- Historial ----------
+let historial = [];
 async function cargarHistorial() {
-  const pedidos = await api('/api/pedidos/mios');
+  const pedidos = historial = await api('/api/pedidos/mios');
   $('historialVacio').classList.toggle('oculto', pedidos.length > 0);
   $('tablaHistorial').classList.toggle('oculto', pedidos.length === 0);
   $('tablaHistorial').tBodies[0].innerHTML = pedidos.map(p => `<tr>
     <td><b>#${p.id}</b></td>
     <td>${new Date(p.fecha).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' })}</td>
-    <td>${p.tipoEntrega === 'Delivery' ? '🛵 Delivery' : '🏠 Recojo'}</td>
+    <td>${p.tipoEntrega === 'Delivery' ? '🛵 Delivery' : '🏠 Recojo en local'}</td>
     <td class="num">${p.cantidadPizzas}</td>
     <td class="num"><b>${soles(p.total)}</b></td>
     <td><span class="estado ${esc(p.estado)}">${esc(p.estado)}</span></td>
-    <td class="num">${p.estado === 'Registrado' ? `<button class="btn-mini" data-accion="cancelar" data-id="${p.id}">Cancelar</button>` : ''}</td>
+    <td class="num acciones"><button class="btn-mini repetir" data-accion="repetir" data-id="${p.id}">Repetir</button>${p.estado === 'Registrado' ? `<button class="btn-mini" data-accion="cancelar" data-id="${p.id}">Cancelar</button>` : ''}</td>
   </tr>`).join('');
 }
+// Heurística 7 (flexibilidad y eficiencia): volver a pedir lo mismo con un clic.
+function repetir(id) {
+  const p = historial.find(x => x.id === id);
+  if (!p) return;
+  carrito = p.lineas.map(l => ({ codigoPizza: l.codigoPizza, tamano: l.tamano, cantidad: l.cantidad }));
+  document.querySelector(`#selEntrega [data-entrega="${p.tipoEntrega}"]`).click();
+  if (p.direccion) $('direccion').value = p.direccion;
+  document.querySelector('[data-tab="tabMenu"]').click();
+  pintarCarrito();
+  toast(`Cargamos tu pedido #${id} en el carrito. Revísalo y confirma.`);
+}
+
+// Heurística 3 (control y libertad): vaciar el carrito, con opción de deshacer.
+function vaciar() {
+  const respaldo = carrito.slice();
+  carrito = []; pintarCarrito();
+  toast('Vaciaste el carrito', false, { etiqueta: 'Deshacer', fn: () => { carrito = respaldo; pintarCarrito(); } });
+}
+
 async function cancelar(id) {
   if (!confirm(`¿Cancelar el pedido #${id}?`)) return;
   try { await api(`/api/pedidos/${id}/cancelar`, { method: 'POST' }); toast(`Pedido #${id} cancelado`); cargarHistorial(); }
@@ -216,6 +246,9 @@ document.addEventListener('click', e => {
     case 'agregar': agregar(d.codigo); break;
     case 'quitar': carrito.splice(Number(d.indice), 1); pintarCarrito(); break;
     case 'cancelar': cancelar(Number(d.id)); break;
+    case 'repetir': repetir(Number(d.id)); break;
+    case 'vaciar': vaciar(); break;
+    case 'toast': if (toastAccion) { toastAccion.fn(); toastAccion = null; $('toast').className = 'toast'; } break;
     case 'salir': salir(); break;
   }
 });

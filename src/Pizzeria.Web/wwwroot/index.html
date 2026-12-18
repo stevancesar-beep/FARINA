@@ -23,7 +23,7 @@
     <div class="sellos">
       <span class="sello">🔥 Horno a leña</span>
       <span class="sello">🛵 Delivery</span>
-      <span class="sello">🕛 12:00 – 23:00</span>
+      <span class="sello">🕛 12:00 – 22:59</span>
     </div>
   </div>
   <div class="login-form">
@@ -56,12 +56,13 @@
     <div id="menu" class="menu"></div>
 
     <aside class="carrito">
-      <h2>Tu pedido <span id="badge" class="badge oculto">0</span></h2>
+      <h2>Tu pedido <span class="cabecera-carrito"><button id="btnVaciar" class="btn-texto oculto" data-accion="vaciar">Vaciar</button><span id="badge" class="badge oculto">0</span></span></h2>
+      <p class="horario">🕛 Atendemos de 12:00 a 22:59 · delivery desde S/ 20</p>
       <div id="carritoVacio" class="vacio"><div>🛒</div>Todavía no agregas pizzas.</div>
       <ul id="carrito" class="lineas"></ul>
 
       <div class="segmentado" id="selEntrega">
-        <button data-entrega="RecojoEnLocal" class="sel">🏠 Recojo</button>
+        <button data-entrega="RecojoEnLocal" class="sel">🏠 Recojo en local</button>
         <button data-entrega="Delivery">🛵 Delivery</button>
       </div>
       <label class="campo oculto" id="campoDireccion"><span>Dirección de entrega</span><input id="direccion" placeholder="Ej. Av. Ejército 101, Yanahuara"></label>
