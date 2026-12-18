@@ -96,6 +96,41 @@ public class ReglasPedidoTests
         Assert.Equal("Av. Ejército 101", resultado.Pedido.Direccion);
     }
 
+    // TDD ciclo 2 · Regla nueva: el delivery exige un pedido mínimo de S/ 20 (valor límite).
+    [Theory]
+    [InlineData("AME", 15, false)]   // 1 Americana personal = S/ 15: debajo del mínimo
+    [InlineData("CHI", 20, true)]    // 1 Chiclayana personal = S/ 20: justo en el mínimo
+    public void CrearPedido_DeliveryPedidoMinimo(string codigo, int subtotal, bool esperado)
+    {
+        // Arrange
+        var lineas = new List<LineaPedido> { new(codigo, Tamano.Personal, 1) };
+
+        // Act
+        var resultado = _servicio.CrearPedido(1, lineas, TipoEntrega.Delivery, "Calle Mercaderes 200");
+
+        // Assert
+        Assert.Equal(esperado, resultado.Exito);
+        if (!esperado)
+        {
+            Assert.Equal("El pedido mínimo para delivery es S/ 20.00", resultado.Mensaje);
+            _repositorio.Verify(r => r.Guardar(It.IsAny<Pedido>()), Times.Never);
+        }
+        else
+        {
+            Assert.Equal(subtotal, resultado.Pedido!.Subtotal);
+        }
+    }
+
+    [Fact]
+    public void CrearPedido_RecojoEnLocalNoTienePedidoMinimo()
+    {
+        var lineas = new List<LineaPedido> { new("AME", Tamano.Personal, 1) };
+
+        var resultado = _servicio.CrearPedido(1, lineas, TipoEntrega.RecojoEnLocal, null);
+
+        Assert.True(resultado.Exito);
+    }
+
     [Fact]
     public void CrearPedido_PizzaQueNoExiste_EsRechazado()
     {
