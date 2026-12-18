@@ -4,6 +4,7 @@
     <Project Path="src/Pizzeria.Web/Pizzeria.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Pizzeria.Tests.Integracion/Pizzeria.Tests.Integracion.csproj" />
     <Project Path="tests/Pizzeria.Tests/Pizzeria.Tests.csproj" />
   </Folder>
 </Solution>

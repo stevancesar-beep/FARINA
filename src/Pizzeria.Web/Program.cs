@@ -156,3 +156,6 @@ class RelojDemo : IReloj
 {
     public DateTime Ahora => DateTime.Today.AddHours(19).AddMinutes(DateTime.Now.Minute);
 }
+
+/// <summary>Expone Program a WebApplicationFactory (pruebas de integración).</summary>
+public partial class Program;
